@@ -258,3 +258,40 @@ form.mode-interest .f-emi, form.mode-flexible .f-emi, form.mode-flexible .f-due 
 form.mode-flexible .f-rate { display: none; }
 .sheet-x { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--surface2); color: var(--muted); font-size: 16px; }
 .sheet-panel { position: absolute; }
+
+/* ===== Splash screen ===== */
+#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #17203a 0%, #0e1014 60%); transition: opacity .6s ease, transform .6s ease; cursor: pointer; }
+#splash.out { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.splash-glow { position: absolute; width: 420px; height: 420px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -60%);
+  background: radial-gradient(circle, rgba(91,140,255,.35), rgba(34,195,230,.12) 45%, transparent 70%); animation: glow 3s ease-in-out infinite; }
+.splash-inner { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.splash-logo { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 18px 50px rgba(34,120,255,.45);
+  animation: pop .7s cubic-bezier(.2,1.4,.4,1) both, float 3s ease-in-out .7s infinite; }
+.splash-title { margin: 26px 0 4px; font-size: 40px; font-weight: 800; letter-spacing: -.02em; display: flex; }
+.splash-title span { display: inline-block; opacity: 0; animation: rise .5s cubic-bezier(.2,1,.3,1) forwards;
+  background: linear-gradient(180deg, #fff, #b9c7ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.splash-title span:nth-child(1) { animation-delay: .35s; } .splash-title span:nth-child(2) { animation-delay: .42s; }
+.splash-title span:nth-child(3) { animation-delay: .49s; } .splash-title span:nth-child(4) { animation-delay: .56s; }
+.splash-title span:nth-child(5) { animation-delay: .63s; } .splash-title span:nth-child(6) { animation-delay: .70s; }
+.splash-tag { margin: 0; color: var(--muted); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; opacity: 0; animation: fade .6s ease .85s forwards; }
+.splash-credit { margin-top: 42px; display: flex; flex-direction: column; gap: 4px; opacity: 0; animation: rise .7s cubic-bezier(.2,1,.3,1) 1.05s forwards; }
+.splash-credit span { font-size: 12px; color: var(--muted); letter-spacing: .25em; text-transform: uppercase; }
+.splash-credit b { font-size: 22px; font-weight: 750; letter-spacing: .01em;
+  background: linear-gradient(90deg, #f5b942 0%, #fff3c4 25%, #f5b942 50%, #ff8a3d 75%, #f5b942 100%); background-size: 200% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 2.2s linear 1.2s infinite; }
+.splash-credit b::after { content: ""; display: block; height: 2px; margin: 6px auto 0; width: 0; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #f5b942, transparent); animation: line .8s ease 1.4s forwards; }
+.splash-loader { margin-top: 34px; width: 140px; height: 4px; border-radius: 4px; background: var(--track); overflow: hidden; opacity: 0; animation: fade .4s ease .9s forwards; }
+.splash-loader i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--todo), var(--water)); animation: load 1.4s ease .9s forwards; }
+@keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fade { to { opacity: 1; } }
+@keyframes shimmer { to { background-position: -200% center; } }
+@keyframes line { to { width: 100%; } }
+@keyframes load { to { width: 100%; } }
+@keyframes glow { 0%, 100% { opacity: .7; transform: translate(-50%, -60%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -60%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { #splash *, #splash { animation-duration: .01s !important; animation-delay: 0s !important; } }
+.credit-line { text-align: center; color: var(--muted); font-size: 12.5px; margin: 18px 0 0; }
+.credit-line b { color: var(--money); }

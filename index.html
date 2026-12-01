@@ -16,6 +16,18 @@
   <title>My Day</title>
 </head>
 <body data-tab="home">
+  <!-- Splash screen -->
+  <div id="splash" aria-hidden="true">
+    <div class="splash-glow"></div>
+    <div class="splash-inner">
+      <img src="icons/icon-192.png" class="splash-logo" alt="">
+      <h1 class="splash-title"><span>M</span><span>y</span><span>&nbsp;</span><span>D</span><span>a</span><span>y</span></h1>
+      <p class="splash-tag">Plan · Track · Grow</p>
+      <div class="splash-credit"><span>Created by</span><b>R. Pragash Raja</b></div>
+      <div class="splash-loader"><i></i></div>
+    </div>
+  </div>
+
   <header class="topbar">
     <div>
       <h1 id="title">Today</h1>
@@ -48,6 +60,16 @@
 
   <div id="toast" class="toast" role="status"></div>
 
+  <script>
+    (function () {
+      var s = document.getElementById('splash'), t0 = Date.now(), MIN = 2300, gone = false;
+      function close() { if (gone) return; gone = true; s.classList.add('out'); setTimeout(function () { s.remove(); }, 650); }
+      function hide(now) { setTimeout(close, now ? 0 : Math.max(0, MIN - (Date.now() - t0))); }
+      s.addEventListener('click', function () { hide(true); });
+      if (document.readyState === 'complete') hide(); else window.addEventListener('load', function () { hide(); });
+      setTimeout(function () { hide(true); }, 6000); // safety
+    })();
+  </script>
   <script src="core.js"></script>
   <script src="db.js"></script>
   <script src="app.js"></script>

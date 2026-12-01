@@ -686,6 +686,7 @@ async function settingsForm() {
       <h3>Danger zone</h3>
       <button type="button" class="btn btn-danger" data-act="wipe">Delete all data</button>
     </div>
+    <p class="credit-line">My Day · Created by <b>R. Pragash Raja</b></p>
   </form>`;
 }
 

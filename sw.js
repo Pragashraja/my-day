@@ -1,7 +1,7 @@
 /* Service worker: cache-first so the app works fully offline,
    plus daily background check for due reminders (Android, installed app).
    IMPORTANT: bump CACHE_VERSION every time you change any file. */
-const CACHE_VERSION = 'myday-v3';
+const CACHE_VERSION = 'myday-v4';
 const ASSETS = [
   './',
   './index.html',
